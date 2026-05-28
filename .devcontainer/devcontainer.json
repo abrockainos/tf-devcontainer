@@ -1,0 +1,25 @@
+{
+    "name": "terraform",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "aaron-bond.better-comments",
+                "aquasecurityofficial.trivy-vulnerability-scanner",
+                "hshicorp.terraform"
+            ],
+            "settings": {
+                "editor.formatOnSave": true,
+                "files.autoSave": "afterDelay"
+            }
+        }
+    },
+    "remoteUser": "root",
+    "runArgs": [
+        "--env-file",
+        ".devcontainer/.env"
+    ],
+    "postStartCommand": "tfenv install"
+}
